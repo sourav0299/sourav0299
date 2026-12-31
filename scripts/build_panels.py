@@ -56,7 +56,7 @@ def fetch():
     """Public data only: contribution counts by day, and languages in public repositories."""
     user = ask_github(
         'query{user(login:"%s"){createdAt repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC)'
-        "{nodes{languages(first:20){edges{size node{name}}}}}}}" % LOGIN)
+        "{nodes{name languages(first:20){edges{size node{name}}}}}}}" % LOGIN)
     joined = dt.date.fromisoformat(user["createdAt"][:10])
     today = dt.datetime.now(dt.timezone.utc).date()
     calendars = ask_github('query{user(login:"%s"){%s}}' % (LOGIN, " ".join(
@@ -71,6 +71,8 @@ def fetch():
                     days[d["date"]] = d["contributionCount"]
     languages = {}
     for repo in user["repositories"]["nodes"]:
+        if repo["name"] == LOGIN:
+            continue  # this repository, where the only code is this script
         for edge in repo["languages"]["edges"]:
             languages[edge["node"]["name"]] = languages.get(edge["node"]["name"], 0) + edge["size"]
     return {"joined": joined.isoformat(), "days": days, "languages": languages}
