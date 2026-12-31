@@ -1,0 +1,39 @@
+name: Refresh the profile panels
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day at 03:17 UTC, which is 08:47 in India
+  workflow_dispatch: # adds a "Run workflow" button on the Actions page
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/refresh.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Redraw the panels from public GitHub data
+        run: python3 scripts/build_panels.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Save the result if anything changed
+        run: |
+          git add README.md assets
+          if git diff --cached --quiet; then
+            echo "Nothing changed today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the profile panels"
+          git push
