@@ -7,7 +7,7 @@
 
 I'm a software developer from India. I build full-stack products with **Next.js, React, Node.js, Java and PostgreSQL**. I also work with Flutter, Go, React Native, DevOps and distributed system design.
 
-The ring is my GitHub history: <!-- caption:start -->one bar for every week since May 2022, 3,836 contributions so far<!-- caption:end -->. It updates itself every day.
+The ring is my GitHub history: <!-- caption:start -->one bar for every week since May 2022, 3,848 contributions so far<!-- caption:end -->. It updates itself every day.
 
 ## Projects
 
@@ -41,7 +41,7 @@ I also built a loan settlement website, a one-page website with its own editor f
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.svg">
-    <img alt="1,705 contributions in the last 12 months, on 197 active days. The longest streak is 27 days. 88 percent of the public code is TypeScript. Below the numbers, a board of the last 26 weeks with one square for each day." src="assets/board-light.svg" width="846">
+    <img alt="1,717 contributions in the last 12 months, on 197 active days. The longest streak is 27 days. 88 percent of the public code is TypeScript. Below the numbers, a board of the last 26 weeks with one square for each day." src="assets/board-light.svg" width="846">
   </picture>
 </div>
 
